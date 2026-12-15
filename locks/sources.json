@@ -47,6 +47,22 @@
     "repository": "https://github.com/osm0sis/AnyKernel3",
     "commit": "41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1"
   },
+  "kernelpatch": {
+    "repository": "https://github.com/bmax121/KernelPatch",
+    "tag": "0.14.0",
+    "commit": "48c21d793958d9f026c85ef815283718fc5cacdd",
+    "release_base_url": "https://github.com/bmax121/KernelPatch/releases/download/0.14.0",
+    "kptools_linux": {
+      "asset": "kptools-linux",
+      "size": 1721648,
+      "sha256": "4964fe04a3e97da486417c408af7c7a2a789e7ce873d8dde9a6b9ce3ff3b64e2"
+    },
+    "kpimg_linux": {
+      "asset": "kpimg-linux",
+      "size": 299120,
+      "sha256": "5e466a956161120b9eeec9a369fc837e49c46fb79319222d4a7d49b1d71d0f33"
+    }
+  },
   "toolchain": {
     "clang_version": "r450784e",
     "repository": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
