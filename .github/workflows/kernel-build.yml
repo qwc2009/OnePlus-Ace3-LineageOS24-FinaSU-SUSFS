@@ -37,7 +37,9 @@ jobs:
         run: bash scripts/apply_susfs.sh
       - name: Build kernel Image and dtbs
         run: bash scripts/build_kernel.sh
-      - name: Upload static build artifacts
+      - name: Package AnyKernel3
+        run: bash scripts/package_anykernel3.sh
+      - name: Upload kernel artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -51,3 +53,5 @@ jobs:
             work/out/System.map
             work/out/vmlinux
             work/out/arch/arm64/boot/dts/vendor/*.dtb
+            work/artifacts/*.zip
+            work/artifacts/*.sha256

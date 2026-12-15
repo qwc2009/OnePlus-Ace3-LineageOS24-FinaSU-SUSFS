@@ -15,11 +15,12 @@
 
 - [x] 创建独立仓库并初始化 `main`
 - [x] 源码与依赖锁定文档
-- [ ] 可复现源码准备脚本
-- [ ] FinaSU Built-In 集成
-- [ ] SUSFS Inline 适配与静态检查
-- [ ] 内核配置、构建与 CI
-- [ ] astonc AnyKernel3 打包
-- [ ] 真实构建验证与真机验证
+- [x] 可复现源码准备脚本
+- [x] FinaSU Built-In 集成
+- [x] SUSFS Inline 适配与静态检查
+- [x] 内核配置、构建与 CI（含 ThinLTO）
+- [x] astonc AnyKernel3 打包（静态验证）
+- [ ] 完整编译/链接验证（由用户手动触发 CI）
+- [ ] 真机启动、Root 与 SUSFS 功能验证
 
 尚未验证的功能不会标记为完成。旧仓库只作为 SUSFS 适配参考，不继承 SukiSU-Nova Root 驱动、Root 集成方式、构建脚本或 Workflow。
