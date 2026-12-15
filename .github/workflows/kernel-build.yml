@@ -24,7 +24,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential curl cpio flex libelf-dev libssl-dev python3 rsync unzip zip
+          sudo apt-get install -y bc bison build-essential curl cpio flex libelf-dev libssl-dev python3 rsync unzip zip dwarves
       - name: Fetch locked sources
         run: bash scripts/fetch_sources.sh
       - name: Install locked Clang
@@ -35,6 +35,8 @@ jobs:
         run: bash scripts/integrate_finasu.sh
       - name: Apply SUSFS candidate and run Inline check
         run: bash scripts/apply_susfs.sh
+      - name: Verify pahole for BTF
+        run: pahole --version
       - name: Build kernel Image and dtbs
         run: bash scripts/build_kernel.sh
       - name: Package AnyKernel3
