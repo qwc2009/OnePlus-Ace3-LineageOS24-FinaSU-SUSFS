@@ -2,6 +2,17 @@ name: Kernel Build
 
 on:
   workflow_dispatch:
+    inputs:
+      enable_kpm:
+        description: 'Enable optional KernelPatch KPM integration (-KPM zip)'
+        required: false
+        type: boolean
+        default: false
+      kpm_superkey:
+        description: 'Optional KernelPatch superkey (randomly generated when empty)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -17,6 +28,7 @@ jobs:
     env:
       WORK_DIR: ${{ github.workspace }}/work
       JOBS: '2'
+      ENABLE_KPM: ${{ inputs.enable_kpm }}
       KSU_EXPECTED_SIZE: ${{ vars.KSU_EXPECTED_SIZE || '0x2cc' }}
       KSU_EXPECTED_HASH: ${{ vars.KSU_EXPECTED_HASH || '2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458' }}
     steps:
@@ -39,6 +51,12 @@ jobs:
         run: pahole --version
       - name: Build kernel Image and dtbs
         run: bash scripts/build_kernel.sh
+      - name: Apply optional KernelPatch KPM integration
+        run: bash scripts/apply_kpm.sh
+        env:
+          KPM_SUPERKEY: ${{ inputs.kpm_superkey }}
+      - name: Verify KPM integration state
+        run: bash scripts/verify_kpm.sh
       - name: Package AnyKernel3
         run: bash scripts/package_anykernel3.sh
       - name: Upload kernel artifacts
@@ -57,3 +75,7 @@ jobs:
             work/out/arch/arm64/boot/dts/vendor/*.dtb
             work/artifacts/*.zip
             work/artifacts/*.sha256
+            work/artifacts/kpm-proof.json
+            work/artifacts/kpm-superkey.txt
+            work/artifacts/kpm-patch-info.txt
+            work/artifacts/kpm-patch-info-verify.txt

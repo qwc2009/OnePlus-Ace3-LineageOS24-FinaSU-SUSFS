@@ -9,24 +9,43 @@ AK3_ANY="${AK3_ANY:-$ROOT_DIR/packaging/anykernel/anykernel.sh}"
 STAGE="$WORK_DIR/anykernel-stage"
 ARTIFACTS="$WORK_DIR/artifacts"
 
-for tool in zip unzip sha256sum git; do
+for tool in zip unzip sha256sum git python3; do
     command -v "$tool" >/dev/null || { echo "error: required tool missing: $tool" >&2; exit 1; }
 done
+ENABLE_KPM="${ENABLE_KPM:-false}"
+case "$ENABLE_KPM" in
+    true|false) ;;
+    *) echo "error: ENABLE_KPM must be true or false (got '$ENABLE_KPM')" >&2; exit 1 ;;
+esac
 [[ -f "$IMAGE" ]] || { echo "error: kernel Image missing: $IMAGE" >&2; exit 1; }
 [[ -f "$AK3_ANY" ]] || { echo "error: anykernel.sh missing: $AK3_ANY" >&2; exit 1; }
 [[ -f "$AK3_DIR/META-INF/com/google/android/update-binary" ]] || { echo "error: AnyKernel3 checkout missing: $AK3_DIR" >&2; exit 1; }
 [[ -f "$AK3_DIR/tools/ak3-core.sh" ]] || { echo "error: AnyKernel3 tools/ak3-core.sh missing" >&2; exit 1; }
 
-rm -rf "$STAGE" "$ARTIFACTS"
+rm -rf "$STAGE"
 mkdir -p "$STAGE" "$ARTIFACTS"
+# Keep KPM proof/superkey artifacts produced before packaging; only clear stale archives.
+find "$ARTIFACTS" -maxdepth 1 -type f \( -name '*.zip' -o -name '*.sha256' \) -delete
 ( cd "$AK3_DIR" && tar --exclude=./.git --exclude=./.github --exclude=./README.md -cf - . ) | tar -C "$STAGE" -xf -
 cp "$AK3_ANY" "$STAGE/anykernel.sh"
 cp "$IMAGE" "$STAGE/Image"
 chmod 755 "$STAGE/META-INF/com/google/android/update-binary"
 find "$STAGE/tools" -maxdepth 1 -type f -perm -u+x -exec chmod 755 {} +
 
+kpm_tag=""
+if [[ "$ENABLE_KPM" == "true" ]]; then
+    proof="$WORK_DIR/artifacts/kpm-proof.json"
+    [[ -f "$proof" ]] || { echo "error: ENABLE_KPM=true but KPM proof missing: $proof" >&2; exit 1; }
+    image_sha="$(sha256sum "$IMAGE" | awk '{print $1}')"
+    proof_sha="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image_sha256"])' "$proof")"
+    [[ "$image_sha" == "$proof_sha" ]] || { echo "error: Image sha256 $image_sha does not match KPM proof $proof_sha" >&2; exit 1; }
+    sed -i 's|^kernel.string=\(.*\)$|kernel.string=\1 + KPM|' "$STAGE/anykernel.sh"
+    grep -q '^kernel.string=.* + KPM$' "$STAGE/anykernel.sh" || { echo "error: failed to tag kernel.string with KPM" >&2; exit 1; }
+    kpm_tag="-KPM"
+fi
+
 sha="$(git -C "$WORK_DIR/kernel" rev-parse --short=8 HEAD 2>/dev/null || echo unknown)"
-zip_name="OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.0.5-SUSFS-v2.4.0-${sha}.zip"
+zip_name="OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.0.5-SUSFS-v2.4.0-${sha}${kpm_tag}.zip"
 (cd "$STAGE" && zip -q -r -9 "$ARTIFACTS/$zip_name" .)
 
 # Validate archive contents and kernel payload before publishing artifacts.
