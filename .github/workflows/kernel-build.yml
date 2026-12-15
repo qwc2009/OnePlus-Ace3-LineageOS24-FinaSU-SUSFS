@@ -1,14 +1,6 @@
 name: Kernel Build
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/kernel-build.yml'
-      - 'config/**'
-      - 'locks/**'
-      - 'patches/**'
-      - 'scripts/**'
   workflow_dispatch:
 
 permissions:
