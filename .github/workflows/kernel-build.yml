@@ -1,0 +1,60 @@
+name: Kernel Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kernel-build.yml'
+      - 'config/**'
+      - 'locks/**'
+      - 'patches/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kernel-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      WORK_DIR: ${{ github.workspace }}/work
+      JOBS: '2'
+      KSU_EXPECTED_SIZE: ${{ vars.KSU_EXPECTED_SIZE || '0x2cc' }}
+      KSU_EXPECTED_HASH: ${{ vars.KSU_EXPECTED_HASH || '2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential curl cpio flex libelf-dev libssl-dev python3 rsync unzip zip
+      - name: Fetch locked sources
+        run: bash scripts/fetch_sources.sh
+      - name: Install locked Clang
+        run: bash scripts/setup_toolchain.sh
+        env:
+          CLANG_DIR: ${{ github.workspace }}/work/toolchain/clang-r450784e
+      - name: Integrate FinaSU Built-In
+        run: bash scripts/integrate_finasu.sh
+      - name: Apply SUSFS candidate and run Inline check
+        run: bash scripts/apply_susfs.sh
+      - name: Build kernel Image and dtbs
+        run: bash scripts/build_kernel.sh
+      - name: Upload static build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-build-${{ github.sha }}-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            work/out/.config
+            work/out/arch/arm64/boot/Image
+            work/out/System.map
+            work/out/vmlinux
+            work/out/arch/arm64/boot/dts/vendor/*.dtb

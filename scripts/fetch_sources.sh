@@ -46,3 +46,6 @@ for name in kernel device common_device devicetrees modules finasu susfs anykern
     commit="$(lock_get "$name.commit")"
     fetch_one "$name" "$repo" "$commit"
 done
+ln -sfn devicetrees "$WORK_DIR/sm8550-devicetrees"
+ln -sfn modules "$WORK_DIR/sm8550-modules"
+echo "[ok] compatibility source links prepared"

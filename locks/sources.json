@@ -49,10 +49,21 @@
   },
   "toolchain": {
     "clang_version": "r450784e",
-    "status": "pending_reproducible_source_pin"
+    "repository": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+    "commit": "95dda9288fa9274374c937c2017054f19bcdb9e6",
+    "directory": "clang-r450784e",
+    "tree": "0fa3cd27f61cc798aa9553b856ec89b36316efb6",
+    "archive_url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/95dda9288fa9274374c937c2017054f19bcdb9e6/clang-r450784e.tar.gz"
   },
   "manager_signature": {
     "expected_size": "pending",
     "expected_hash": "pending"
+  },
+  "manager_apk": {
+    "name": "FinaSU_v2.0.5_33430-release.apk",
+    "size": 30907505,
+    "sha256": "2444a04383108b31b7dfbdb799eca3b62f1a3d3ef210c545c6f976527ef37afb",
+    "certificate_der_size": "0x2cc",
+    "certificate_sha256": "2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458"
   }
 }
