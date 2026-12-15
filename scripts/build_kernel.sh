@@ -8,6 +8,7 @@ CLANG_DIR="${CLANG_DIR:-$WORK_DIR/toolchain/clang-r450784e}"
 JOBS="${JOBS:-2}"
 export PATH="$CLANG_DIR/bin:$PATH"
 "$ROOT_DIR/scripts/merge_kernel_config.sh"
+"$ROOT_DIR/scripts/check_lto_config.sh" "$OUT_DIR/.config"
 MAKE=(make -C "$KERNEL_DIR" O="$OUT_DIR" ARCH=arm64 LLVM=1 LLVM_IAS=1 -j"$JOBS")
 "${MAKE[@]}" INSTALL_HDR_PATH="$OUT_DIR/usr" headers_install
 [[ -f "$OUT_DIR/usr/include/linux/unistd.h" ]] || { echo "error: preinit UAPI headers missing" >&2; exit 1; }
