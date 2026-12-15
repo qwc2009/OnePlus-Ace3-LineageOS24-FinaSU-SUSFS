@@ -12,6 +12,7 @@ mkdir -p "$OUT_DIR"
 MAKE=(make -C "$KERNEL_DIR" O="$OUT_DIR" ARCH=arm64 LLVM=1 LLVM_IAS=1)
 "${MAKE[@]}" gki_defconfig
 (cd "$KERNEL_DIR" && ./scripts/kconfig/merge_config.sh -m -O "$OUT_DIR" \
+  "$OUT_DIR/.config" \
   arch/arm64/configs/vendor/kalama_GKI.config \
   arch/arm64/configs/vendor/oplus/kalama_GKI.config \
   arch/arm64/configs/vendor/debugfs.config \
