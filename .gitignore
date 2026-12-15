@@ -1,0 +1,17 @@
+# Local source and build trees
+work/
+kernel/
+FinaSU/
+AnyKernel3/
+out/
+*.log
+*.zip
+*.sha256
+
+# Local credentials and machine-specific files
+.env
+.env.*
+*.key
+keystore.properties
+.idea/
+.vscode/

@@ -1,0 +1,25 @@
+# OnePlus Ace 3 — LineageOS 24 FinaSU + SUSFS Kernel
+
+独立内核项目，目标设备为 **OnePlus Ace 3（PJE110 / astonc）**。
+
+## 目标配置
+
+- LineageOS 24
+- Linux 5.15.227 / LineageOS `android_kernel_oneplus_sm8550`
+- FinaSU v2.0.5 Built-In
+- SUSFS v2.4.0 Inline
+- AnyKernel3
+- GitHub Actions
+
+## 项目状态
+
+- [x] 创建独立仓库并初始化 `main`
+- [ ] 源码与依赖锁定文档
+- [ ] 可复现源码准备脚本
+- [ ] FinaSU Built-In 集成
+- [ ] SUSFS Inline 适配与静态检查
+- [ ] 内核配置、构建与 CI
+- [ ] astonc AnyKernel3 打包
+- [ ] 真实构建验证与真机验证
+
+尚未验证的功能不会标记为完成。旧仓库只作为 SUSFS 适配参考，不继承 SukiSU-Nova Root 驱动、Root 集成方式、构建脚本或 Workflow。
