@@ -1,6 +1,6 @@
 ### AnyKernel3 configuration for OnePlus Ace 3 (astonc), LineageOS 24
 properties() { '
-kernel.string=LineageOS 24 FinaSU v2.0.5 Built-In + SUSFS v2.4.0 Inline
+kernel.string=LineageOS 24 FinaSU v2.0.6 Built-In + SUSFS v2.4.0 Inline
 do.devicecheck=1
 do.modules=0
 do.systemless=1

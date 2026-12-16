@@ -4,7 +4,7 @@
 
 - `git apply --check --cached` against the clean kernel HEAD index: PASS.
 - Candidate file-set comparison and reverse-apply check on the patched audit tree: PASS.
-- FinaSU v2.0.5 `kernel/tools/check_susfs_inline.sh`: PASS.
+- FinaSU v2.0.6 `kernel/tools/check_susfs_inline.sh`: PASS（v2.0.6 官方 `kernel/setup.sh --dir` 集成到干净 Linux 5.15.227 树，SUSFS 候选补丁应用后复检）。
 - All 12 required direct entry points are present in the candidate patch.
 
 ## Not yet verified

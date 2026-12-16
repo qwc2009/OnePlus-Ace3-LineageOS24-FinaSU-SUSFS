@@ -17,7 +17,7 @@
 `scripts/package_anykernel3.sh` 读取 `work/out/arch/arm64/boot/Image` 与 `work/anykernel3`（锁定提交 `41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1`）：
 
 - 覆盖写入 `packaging/anykernel/anykernel.sh`（设备检查接受 `astonc` / `OP5CF9L1` / `PJE110`）
-- 生成 `work/artifacts/OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.0.5-SUSFS-v2.4.0-<kernel-short-sha>.zip`
+- 生成 `work/artifacts/OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.0.6-SUSFS-v2.4.0-<kernel-short-sha>[-KPM].zip`
 - 校验 zip 必要条目与 `Image` 字节大小，并生成同名 `.sha256`
 - 由 CI 的 `Upload kernel artifacts` 步骤上传
 

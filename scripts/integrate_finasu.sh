@@ -23,4 +23,4 @@ verify_head finasu "$FINASU_DIR"
 [[ -f "$KERNEL_DIR/drivers/kernelsu/Kconfig" ]] || { echo "error: kernelsu Kconfig not reachable" >&2; exit 1; }
 grep -Fq 'obj-$(CONFIG_KSU) += kernelsu/' "$KERNEL_DIR/drivers/Makefile" || { echo "error: drivers/Makefile integration missing" >&2; exit 1; }
 grep -Fq 'drivers/kernelsu/Kconfig' "$KERNEL_DIR/drivers/Kconfig" || { echo "error: drivers/Kconfig integration missing" >&2; exit 1; }
-echo "[ok] FinaSU v2.0.5 Built-In source integration prepared (not compiled)"
+echo "[ok] FinaSU v2.0.6 Built-In source integration prepared (not compiled)"
