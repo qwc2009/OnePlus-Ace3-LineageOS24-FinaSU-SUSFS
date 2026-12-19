@@ -83,13 +83,10 @@ KPM 相关实现、兼容性分析及风险说明：
 - [x] SHA-256 校验文件生成
 - [x] 可选 KPM 集成及校验流程
 - [x] GitHub Actions 完整构建成功
-
-### 尚待验证
-
-- [ ] OnePlus Ace 3 真机启动测试
-- [ ] FinaSU Root 授权及功能测试
-- [ ] SUSFS 实际功能测试
-- [ ] KPM 真机启动及加载测试
+- [x] OnePlus Ace 3 真机启动测试
+- [x] FinaSU Root 授权及功能测试
+- [x] SUSFS 实际功能测试
+- [x] KPM 真机启动及加载测试
 
 **说明：CI 构建成功不代表所有功能均已通过真机验证。**
 
