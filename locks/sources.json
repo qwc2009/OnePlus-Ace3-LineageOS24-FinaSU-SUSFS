@@ -6,7 +6,7 @@
     "model": "PJE110",
     "rom": "LineageOS 24",
     "kernel_version": "5.15.227",
-    "root": "FinaSU v2.0.6 Built-In",
+    "root": "FinaSU v2.1.1 Built-In",
     "susfs": "v2.4.0 Inline",
     "packaging": "AnyKernel3"
   },
@@ -32,9 +32,9 @@
   },
   "finasu": {
     "repository": "https://github.com/LyraVoid/FinaSU",
-    "tag": "v2.0.6",
-    "commit": "2021267c6a532ebe46354cfeb6211baf15919d13",
-    "release_published_at": "2026-12-16T16:23:42Z"
+    "tag": "v2.1.1",
+    "commit": "19ab34b16668c09dc62a544b1d6f500712c61807",
+    "release_published_at": "2026-12-21T14:40:21Z"
   },
   "susfs": {
     "repository": "https://gitlab.com/simonpunk/susfs4ksu",
@@ -76,9 +76,9 @@
     "expected_hash": "pending"
   },
   "manager_apk": {
-    "name": "FinaSU_v2.0.6_33434-release.apk",
-    "size": 31034481,
-    "sha256": "7bdb0440d9b8cb01b915adc225c6eee0cf3f6d14545f090ac804bd2b4a2c8dad",
+    "name": "FinaSU_v2.1.1_33448-release.apk",
+    "size": 31050865,
+    "sha256": "1a0df85ebddd94c90f4d610975e502913244cb980d0d2eb7d25c27282db29e96",
     "certificate_der_size": "0x2cc",
     "certificate_sha256": "2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458"
   }

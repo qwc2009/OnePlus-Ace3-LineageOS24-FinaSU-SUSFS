@@ -22,7 +22,7 @@
 | 型号 | PJE110 |
 | ROM | LineageOS 24 |
 | Kernel | Linux 5.15.227 |
-| Root | FinaSU v2.0.6 Built-In |
+| Root | FinaSU v2.1.1 Built-In |
 | SUSFS | v2.4.0 Inline |
 | 编译优化 | ThinLTO |
 | 打包方式 | AnyKernel3 |
@@ -32,7 +32,7 @@
 
 ### FinaSU Built-In
 
-- 集成 FinaSU v2.0.6。
+- 集成 FinaSU v2.1.1。
 - 使用 Built-In 集成方式。
 - 按照 FinaSU 要求配置内核选项。
 - 不使用 SukiSU-Nova 的 Root 驱动或集成代码。
@@ -73,7 +73,7 @@ KPM 相关实现、兼容性分析及风险说明：
 - [x] 独立仓库创建与初始化
 - [x] 源码及依赖版本锁定
 - [x] 可复现源码准备脚本
-- [x] FinaSU v2.0.6 Built-In 集成
+- [x] FinaSU v2.1.1 Built-In 集成
 - [x] SUSFS v2.4.0 Inline 适配
 - [x] SUSFS 静态检查
 - [x] 内核配置及 ThinLTO 构建

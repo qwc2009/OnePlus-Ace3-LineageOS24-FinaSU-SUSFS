@@ -38,10 +38,10 @@ esac
 
 config_y() { grep -qx "CONFIG_$1=y" "$CONFIG_FILE"; }
 
-# CONFIG_KPM is not a symbol in FinaSU v2.0.6 Kconfig; a leftover entry would
+# CONFIG_KPM is not a symbol in FinaSU v2.1.1 Kconfig; a leftover entry would
 # mean the config was forced against an unknown symbol and must not be trusted.
 if grep -q '^CONFIG_KPM=' "$CONFIG_FILE"; then
-    die "CONFIG_KPM present in .config but FinaSU v2.0.6 has no CONFIG_KPM Kconfig consumer"
+    die "CONFIG_KPM present in .config but FinaSU v2.1.1 has no CONFIG_KPM Kconfig consumer"
 fi
 
 "$KPTOOLS" -l -i "$IMAGE" > "$ARTIFACTS/kpm-patch-info-verify.txt" 2>&1

@@ -45,7 +45,7 @@ if [[ "$ENABLE_KPM" == "true" ]]; then
 fi
 
 sha="$(git -C "$WORK_DIR/kernel" rev-parse --short=8 HEAD 2>/dev/null || echo unknown)"
-zip_name="OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.0.6-SUSFS-v2.4.0-${sha}${kpm_tag}.zip"
+zip_name="OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.1.1-SUSFS-v2.4.0-${sha}${kpm_tag}.zip"
 (cd "$STAGE" && zip -q -r -9 "$ARTIFACTS/$zip_name" .)
 
 # Validate archive contents and kernel payload before publishing artifacts.
