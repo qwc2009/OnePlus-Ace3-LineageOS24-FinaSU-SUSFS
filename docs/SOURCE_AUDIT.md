@@ -2,7 +2,7 @@
 
 ## Confirmed source locks
 
-See `locks/sources.json`. The kernel top-level Makefile at `5d280e265c5e2f65ada832b386952b5f38d02c92` reports Linux 5.15.227. The correct Ace 3 device repository is `android_device_oneplus_astonc`; `aston` is not used.
+See `locks/sources.json`. The kernel top-level Makefile at `b12f70fa997a3b9081df8ed64751a3f73ed58bb4` reports Linux 5.15.227. The previous lock `5d280e265c5e2f65ada832b386952b5f38d02c92` is an ancestor of the current lock (9 commits ahead, 6 changed files: drivers/thermal, drivers/usb/dwc3/gadget.c, include/linux/thermal.h); see `docs/KERNEL_UPGRADE_b12f70fa.md`. The correct Ace 3 device repository is `android_device_oneplus_astonc`; `aston` is not used.
 
 Official LineageOS kernel configuration fragments:
 

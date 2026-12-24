@@ -12,7 +12,7 @@
   },
   "kernel": {
     "repository": "https://github.com/LineageOS/android_kernel_oneplus_sm8550",
-    "commit": "5d280e265c5e2f65ada832b386952b5f38d02c92"
+    "commit": "b12f70fa997a3b9081df8ed64751a3f73ed58bb4"
   },
   "device": {
     "repository": "https://github.com/LineageOS/android_device_oneplus_astonc",

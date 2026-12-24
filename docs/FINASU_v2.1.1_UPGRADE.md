@@ -73,7 +73,7 @@
 
 ## 5. 验证结果（本地静态与集成准备层）
 
-验证基准：干净 Linux 5.15.227 树，锁定提交 `5d280e265c5e2f65ada832b386952b5f38d02c92`，临时 worktree 中执行，不修改项目仓库与分支。
+验证基准：干净 Linux 5.15.227 树，锁定提交 `b12f70fa997a3b9081df8ed64751a3f73ed58bb4`（并已在先前锁定 `5d280e265c5e2f65ada832b386952b5f38d02c92` 上复验），临时 worktree 中执行，不修改项目仓库与分支。
 
 1. `sh kernel/setup.sh --dir <FinaSU v2.1.1>`：成功，`drivers/kernelsu` 符号链接、`drivers/Makefile`、`drivers/Kconfig` 集成正常。
 2. `git apply --check` / `git apply` 仓库 `patches/susfs/50_add_susfs_android13-5.15_astonc.patch`：成功。
@@ -95,5 +95,5 @@
 ## 7. 尚未解决的问题
 
 - 真实 GitHub Actions 构建（Image、DTB、AnyKernel3 ZIP）尚未在本轮执行，需维护者手动触发 `workflow_dispatch`。
-- 内核锁定仍为 `5d280e265c5e2f65ada832b386952b5f38d02c92`（上一轮上游检查建议的 `b12f70fa997a3b9081df8ed64751a3f73ed58bb4` 更新尚未实施，待确认）。
+- 内核锁定已更新为 `b12f70fa997a3b9081df8ed64751a3f73ed58bb4`（详见 `docs/KERNEL_UPGRADE_b12f70fa.md`）。
 - 真机启动、FinaSU Root、SUSFS 与 KPM 功能尚未验证。
