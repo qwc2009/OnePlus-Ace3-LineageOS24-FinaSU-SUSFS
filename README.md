@@ -64,7 +64,6 @@ KPM 相关实现、兼容性分析及风险说明：
 
 [KernelPatch KPM Integration](docs/KPM.md)
 
-**注意：KPM 版本尚未完成真机启动及加载验证，不建议未经测试直接刷入日常使用设备。**
 
 ## 项目状态
 
