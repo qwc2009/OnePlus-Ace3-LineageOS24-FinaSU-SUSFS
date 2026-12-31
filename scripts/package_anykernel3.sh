@@ -50,8 +50,11 @@ zip_name="OnePlus-Ace3-astonc-LineageOS24-FinaSU-v2.2.3-SUSFS-v2.4.0-${sha}${kpm
 
 # Validate archive contents and kernel payload before publishing artifacts.
 zip_path="$ARTIFACTS/$zip_name"
+# Read the entry list once; piping unzip into `grep -q` would SIGPIPE unzip
+# under `set -o pipefail` and spuriously fail the check.
+zip_entries="$(unzip -Z1 "$zip_path")"
 for entry in anykernel.sh Image tools/ak3-core.sh META-INF/com/google/android/update-binary META-INF/com/google/android/updater-script; do
-    if ! unzip -Z1 "$zip_path" | grep -Fxq "$entry"; then
+    if ! grep -Fxq "$entry" <<< "$zip_entries"; then
         echo "error: packaged zip missing $entry" >&2
         rm -f "$zip_path"
         exit 1

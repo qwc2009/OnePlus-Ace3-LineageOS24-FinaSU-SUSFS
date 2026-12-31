@@ -59,8 +59,11 @@
     },
     "kpimg_linux": {
       "asset": "kpimg-linux",
-      "size": 299120,
-      "sha256": "5e466a956161120b9eeec9a369fc837e49c46fb79319222d4a7d49b1d71d0f33"
+      "size": 367472,
+      "sha256": "e3277219752f08223c8190d1a010b285425c739526004b67e170472d753d7e1c",
+      "previous_sha256": "5e466a956161120b9eeec9a369fc837e49c46fb79319222d4a7d49b1d71d0f33",
+      "asset_updated_at": "2026-12-19T13:08:21Z",
+      "note": "Upstream re-uploaded the 0.14.0 kpimg-linux asset on 2026-12-19; old digest 5e466a95... is no longer served. New digest matches the GitHub release asset digest and the CI-observed file."
     }
   },
   "toolchain": {

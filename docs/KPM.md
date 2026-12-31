@@ -24,10 +24,10 @@ KPM 开启时：
 - 校验 `kptools -l -i Image.kpm-tmp` 输出 `patched=true` 后，原 `Image` 备份为 `Image.pre-kpm`，打完补丁的镜像替换到 `Image`；
 - 生成 `work/artifacts/kpm-proof.json`，记录 KernelPatch tag/commit、kptools 与 kpimg 的 SHA-256、kpimg 版本号、补丁前后 Image SHA-256。superkey 不写入 proof、不打印到日志。
 
-KPM 关闭时：
-
-- 不执行 `kptools -p`；
-- `apply_kpm.sh` 与 `verify_kpm.sh` 校验 Image 为 `patched=false`、无 KPM proof / superkey 残留、`.config` 中不出现 `CONFIG_KPM=`。
+KPM 关闭时（完全跳过，不接触 KernelPatch）：
+- `apply_kpm.sh`：不读取 `kernelpatch.*` 锁定字段，不创建 KernelPatch 工具目录，不下载 kptools/kpimg，不做任何 SHA-256 校验，不调用 `kptools`，不改动 `Image`；仅清理旧 KPM 产物并写入跳过记录 `work/artifacts/kpm-disabled.json`（含当时 `Image` 的 SHA-256）。
+- `kernel-build.yml`：`Apply optional KernelPatch KPM integration` 步骤带 `if: ${{ inputs.enable_kpm == true }}`，普通构建直接跳过该步骤；随后 `verify_kpm.sh` 仍执行，以轻量方式校验“未启用 KPM 状态”。
+- `verify_kpm.sh`：不要求 KernelPatch 工具存在；检查无 KPM proof / superkey / patch-info / `Image.pre-kpm` / `Image.kpm-tmp` 残留、跳过记录（若存在）与当前 `Image` SHA-256 一致、`.config` 不含 `CONFIG_KPM=`；若本地恰有已存在的 kptools，则额外确认 `patched=false`。
 
 ### 锁定的 KernelPatch 资产
 
@@ -37,7 +37,9 @@ KPM 关闭时：
 | tag | `0.14.0` |
 | commit | `48c21d793958d9f026c85ef815283718fc5cacdd` |
 | `kptools-linux` | `4964fe04a3e97da486417c408af7c7a2a789e7ce873d8dde9a6b9ce3ff3b64e2` |
-| `kpimg-linux` | `5e466a956161120b9eeec9a369fc837e49c46fb79319222d4a7d49b1d71d0f33` |
+| `kpimg-linux` | `e3277219752f08223c8190d1a010b285425c739526004b67e170472d753d7e1c`（367472 字节） |
+
+> 资产重传说明（2026-12-31 核实）：上游 `bmax121/KernelPatch` 在 tag `0.14.0` 未变的情况下于 `2026-12-19T13:08:21Z` 重新上传了 `kpimg-linux`（同时 `kpimg-android` 等资产也更新，`kptools-linux` 未变）。旧锁定值 `5e466a95…71d0f33`（299120 字节）已不再由 Release 提供，CI 实测下载得到 `e3277219…753d7e1c`（367472 字节），与 GitHub Release API 的资产 digest 一致。锁定已同步为上游当前资产 digest，并在 `locks/sources.json` 保留 `previous_sha256` / `asset_updated_at` / `note` 审计字段；SHA-256 校验逻辑未削弱。
 
 选用 `kpimg-linux`（非 `ANDROID=1` 的 `kpimg-android`），以去掉 KernelPatch 自带 sucompat / Android sepolicy 相关补丁，减少与 FinaSU Built-In 的叠加覆盖面。
 
@@ -45,8 +47,8 @@ KPM 关闭时：
 
 `scripts/verify_kpm.sh`：
 
-- `ENABLE_KPM=true`：强制 `CONFIG_KSU=y`、`CONFIG_KPROBES=y`、`CONFIG_KALLSYMS=y`、`CONFIG_KALLSYMS_ALL=y`；Image `patched=true`；proof 存在且 Image/kpimg SHA-256 一致。
-- `ENABLE_KPM=false`：Image `patched=false`；无 KPM proof / superkey 文件；`.config` 不含 `CONFIG_KPM=`。
+- `ENABLE_KPM=true`：强制 `CONFIG_KSU=y`、`CONFIG_KPROBES=y`、`CONFIG_KALLSYMS=y`、`CONFIG_KALLSYMS_ALL=y`；校验 kptools/kpimg 的锁定 SHA-256；Image `patched=true`；proof 存在且 Image/kpimg SHA-256 一致。
+- `ENABLE_KPM=false`：不要求 KernelPatch 工具；无 KPM proof / superkey / patch-info 残留；无 `Image.pre-kpm` / `Image.kpm-tmp`；跳过记录（若存在）中的 Image SHA-256 与当前一致；`.config` 不含 `CONFIG_KPM=`。
 - 任一失败 `exit 1` 终止构建。
 
 ### Workflow 输入
@@ -67,7 +69,8 @@ KPM 关闭时：
 - 同名 `.sha256`
 - `work/artifacts/kpm-proof.json`（KPM 开启时）
 - `work/artifacts/kpm-superkey.txt`（仅随机生成 superkey 时）
-- `work/artifacts/kpm-patch-info.txt`
+- `work/artifacts/kpm-patch-info.txt`（KPM 开启时）
+- `work/artifacts/kpm-disabled.json`（KPM 关闭时由 `apply_kpm.sh` 写入的跳过记录）
 
 ## 4. 使用与风险说明
 
