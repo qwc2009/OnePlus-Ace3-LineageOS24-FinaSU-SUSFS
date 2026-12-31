@@ -2,7 +2,7 @@
 set -euo pipefail
 # Optional KernelPatch KPM loader integration.
 #
-# FinaSU v2.2.3 Built-In has no kernel-side KPM loader and no CONFIG_KPM
+# FinaSU v2.3.0 Built-In has no kernel-side KPM loader and no CONFIG_KPM
 # Kconfig symbol consumed by its build. The real KPM loader is the KernelPatch
 # image (kpimg), which is injected into the final built Image by kptools.
 #
