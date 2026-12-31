@@ -2650,9 +2650,13 @@ index 000000000..601426e69
 +	uid_t uid = current_uid().val % 100000;
 +	struct fuse_inode *fi = NULL;
 +
-+	if (uid < 10000) {
++	// Make sure we target for user apps only.
++	if (uid < 10000)
 +		return false;
-+	}
++
++	// Make sure root allowed apps can always see the sus paths.
++	if (!current->seccomp.mode)
++		return false;
 +
 +	if (!inode->i_mapping) {
 +		SUSFS_LOGE("inode->i_mapping is NULL\n");
@@ -4833,7 +4837,7 @@ index 000000000..601426e69
 +}
 +
 +/* susfs_init */
-+void susfs_init(void) {\
++void susfs_init(void) {
 +	SUSFS_LOGI("Initializing susfs_extra_works\n");
 +	INIT_WORK(&susfs_extra_works, susfs_run_extra_works);
 +	SUSFS_LOGI("susfs is initialized! version: " SUSFS_VERSION " \n");
@@ -6512,9 +6516,8 @@ index eabfd68f8..cbf17a05d 100644
  
 +#ifdef CONFIG_KSU_SUSFS
 +	if (likely(current_uid().val >= 10000 && ksu_selinux_hide_running)) {
-+		void *data = fake_status;
-+		if (data) {
-+			filp->private_data = data;
++		if (READ_ONCE(fake_status)) {
++			WRITE_ONCE(filp->private_data, fake_status);
 +			return 0;
 +		}
 +	}
@@ -6527,10 +6530,11 @@ index eabfd68f8..cbf17a05d 100644
  
 +#ifdef CONFIG_KSU_SUSFS
 +	if (static_branch_unlikely(&fake_status_initialize_key)) {
-+		if (!fake_status)
++		if (!READ_ONCE(fake_status))
 +			initialize_fake_status();
 +	}
 +#endif // #ifdef CONFIG_KSU_SUSFS
++
  	return 0;
  }
  
